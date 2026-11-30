@@ -120,3 +120,7 @@ Screenshot berikut diambil dari tampilan aktual aplikasi.
 Situs dipublikasikan lewat GitHub Pages memakai workflow `.github/workflows/pages.yml` (folder `goat-farm` sebagai root situs).
 
 Aktivasi sekali saja: **Settings → Pages → Source: GitHub Actions**, lalu push ke `main`. Alamat: https://levmoriarty20.github.io/project-website/
+
+## Kredit
+
+Desain landing page diadaptasi dari template aura.build ("Nexus Pro X"/hasil remix), dimodifikasi untuk proyek Kambing Kamil.

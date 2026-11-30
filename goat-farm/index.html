@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Kambing Kamil membantu menampilkan katalog kambing, mencatat booking, dan memantau operasional peternakan."
+      content="Kambing Kamil - peternakan kambing berkualitas, jual kambing, booking DP, dan perawatan pakan."
     />
-    <title>Kambing Kamil | Peternakan & Kurban Digital</title>
+    <title>Kambing Kamil | Peternakan Kambing Berkualitas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,169 +16,956 @@
     />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/auth.js"></script>
+    <style>
+      /* ============ Kambing Kamil Landing ============ */
+      :root {
+        --kg-bg: #0b1113;
+        --kg-surface: #131c1f;
+        --kg-surface-2: #1c292e;
+        --kg-green: #4ade80;
+        --kg-green-dark: #15803d;
+        --kg-cream: #fefdf7;
+        --kg-cream-muted: #d6d3d1;
+        --kg-text: #f8fafc;
+        --kg-text-muted: #94a3b8;
+        --kg-border: #233034;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        background: var(--kg-bg);
+        color: var(--kg-text);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Container */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid var(--kg-border);
+        background: rgba(11, 17, 19, 0.8);
+        backdrop-filter: blur(8px);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        background: var(--kg-green);
+        color: var(--kg-bg);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+      .brand span {
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+      }
+      .nav-menu {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+      .nav-menu a {
+        color: var(--kg-text-muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-menu a:hover { color: var(--kg-green); }
+      .nav-cta {
+        background: var(--kg-green);
+        color: var(--kg-bg);
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover { background: var(--kg-green-dark); }
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--kg-border);
+        color: var(--kg-text);
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 80px 0 60px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--kg-green);
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        letter-spacing: -0.03em;
+      }
+      .hero p {
+        color: var(--kg-text-muted);
+        font-size: 1.05rem;
+        max-width: 480px;
+        margin-bottom: 28px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-primary {
+        background: var(--kg-green);
+        color: var(--kg-bg);
+      }
+      .btn-primary:hover { background: var(--kg-green-dark); }
+      .btn-secondary {
+        background: transparent;
+        color: var(--kg-text);
+        border: 1px solid var(--kg-border);
+      }
+      .btn-secondary:hover { border-color: var(--kg-green); color: var(--kg-green); }
+      .btn-full { width: 100%; }
+
+      .hero-visual {
+        position: relative;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--kg-surface-2);
+        border: 1px solid var(--kg-border);
+      }
+      .hero-image-block {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1c292e 0%, #233034 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--kg-text-muted);
+        font-size: 1.1rem;
+      }
+      .hero-caption {
+        margin-top: 12px;
+        font-size: 0.875rem;
+        color: var(--kg-text-muted);
+      }
+
+      /* Section heading */
+      .section-heading {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .section-heading .eyebrow {
+        color: var(--kg-green);
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .section-heading h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: -0.02em;
+      }
+      .section-heading p {
+        color: var(--kg-text-muted);
+        font-size: 1rem;
+      }
+
+      /* Services */
+      .services {
+        padding: 80px 0;
+        background: var(--kg-surface);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .service-card {
+        background: var(--kg-bg);
+        border: 1px solid var(--kg-border);
+        border-radius: 16px;
+        padding: 32px 24px;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--kg-green);
+      }
+      .service-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(74, 222, 128, 0.1);
+        color: var(--kg-green);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+      .service-card h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .service-card p {
+        color: var(--kg-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Katalog */
+      .katalog {
+        padding: 80px 0;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 16px;
+      }
+      .product-card {
+        background: var(--kg-surface);
+        border: 1px solid var(--kg-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.2s, border-color 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--kg-green);
+      }
+      .product-image-block {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #1c292e 0%, #233034 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--kg-text-muted);
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--kg-border);
+      }
+      .product-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+      .product-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--kg-green);
+        color: var(--kg-bg);
+      }
+      .stock-indicator {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--kg-green);
+      }
+      .product-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .product-card p {
+        color: var(--kg-text-muted);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        flex: 1;
+      }
+      .product-footer {
+        margin-top: auto;
+        padding: 16px 20px 20px;
+        border-top: 1px solid var(--kg-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .product-footer strong {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--kg-text);
+      }
+      .product-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .product-actions .btn-detail,
+      .product-actions .btn-order {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+      }
+      .btn-detail {
+        background: transparent;
+        color: var(--kg-text-muted);
+        border: 1px solid var(--kg-border);
+      }
+      .btn-detail:hover { border-color: var(--kg-text); color: var(--kg-text); }
+      .btn-order {
+        background: var(--kg-green);
+        color: var(--kg-bg);
+      }
+      .btn-order:hover { background: var(--kg-green-dark); }
+      .catalog-empty {
+        text-align: center;
+        color: var(--kg-text-muted);
+        font-size: 0.95rem;
+        padding: 40px;
+      }
+
+      /* Proses */
+      .process {
+        padding: 80px 0;
+        background: var(--kg-surface);
+      }
+      .process-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .process-item {
+        text-align: center;
+      }
+      .process-step {
+        width: 40px;
+        height: 40px;
+        background: var(--kg-green);
+        color: var(--kg-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1rem;
+        margin: 0 auto 16px;
+      }
+      .process-item h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .process-item p {
+        color: var(--kg-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* FAQ */
+      .faq {
+        padding: 80px 0;
+      }
+      .faq-grid {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--kg-surface);
+        border: 1px solid var(--kg-border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .faq-question {
+        padding: 20px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+        border-bottom: 1px solid var(--kg-border);
+      }
+      .faq-question:hover { background: var(--kg-surface-2); }
+      .faq-answer {
+        padding: 0 24px 20px;
+        color: var(--kg-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        display: none;
+      }
+      .faq-item.open .faq-answer { display: block; }
+      .faq-toggle {
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--kg-text-muted);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      /* Kontak */
+      .contact {
+        padding: 80px 0;
+        background: var(--kg-surface);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .contact-info h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .contact-info p {
+        color: var(--kg-text-muted);
+        font-size: 1rem;
+        margin-bottom: 28px;
+        max-width: 400px;
+      }
+      .contact-item {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(74, 222, 128, 0.1);
+        color: var(--kg-green);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+      .contact-item div h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .contact-item div p {
+        color: var(--kg-text-muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .btn-block {
+        display: inline-flex;
+        margin-top: 8px;
+      }
+
+      /* Booking form */
+      .booking-section {
+        padding: 80px 0;
+      }
+      .booking-form-wrap {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .booking-form {
+        background: var(--kg-surface);
+        border: 1px solid var(--kg-border);
+        border-radius: 16px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .booking-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .booking-form input,
+      .booking-form select {
+        padding: 12px 16px;
+        background: var(--kg-bg);
+        border: 1px solid var(--kg-border);
+        border-radius: 8px;
+        color: var(--kg-text);
+        font-size: 0.95rem;
+        font-family: inherit;
+      }
+      .booking-form input:focus,
+      .booking-form select:focus {
+        outline: none;
+        border-color: var(--kg-green);
+      }
+      #bookingEstimate {
+        font-size: 0.9rem;
+        color: var(--kg-text-muted);
+        padding: 10px 14px;
+        background: var(--kg-bg);
+        border-radius: 8px;
+        border: 1px dashed var(--kg-border);
+      }
+      #bookingFormError {
+        font-size: 0.875rem;
+        color: #f87171;
+        background: rgba(248, 113, 113, 0.1);
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(248, 113, 113, 0.2);
+      }
+      .form-note {
+        font-size: 0.8rem;
+        color: var(--kg-text-muted);
+        margin-top: 8px;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--kg-border);
+        padding: 56px 0 32px;
+      }
+      .footer-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .footer-brand .brand-mark {
+        width: 28px;
+        height: 28px;
+        font-size: 1.1rem;
+      }
+      .footer-brand span {
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+      .footer-brand p {
+        color: var(--kg-text-muted);
+        font-size: 0.9rem;
+        margin-top: 6px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .footer-links a {
+        color: var(--kg-text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover { color: var(--kg-green); }
+      .footer-divider {
+        width: 100%;
+        height: 1px;
+        background: var(--kg-border);
+        margin: 24px 0;
+      }
+      .footer-admin {
+        font-size: 0.8rem;
+        color: var(--kg-text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .footer-admin a {
+        color: var(--kg-green);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-admin a:hover { text-decoration: underline; }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--kg-surface);
+        border: 1px solid var(--kg-border);
+        color: var(--kg-text);
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        z-index: 100;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      #toast.show { opacity: 1; }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        .nav-toggle { display: block; }
+        .nav-menu {
+          display: none;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: var(--kg-bg);
+          border-bottom: 1px solid var(--kg-border);
+          flex-direction: column;
+          padding: 20px;
+          gap: 16px;
+        }
+        .nav-menu.is-open { display: flex; }
+        .nav-cta { width: 100%; justify-content: center; }
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 2rem; }
+        .hero-visual { height: 300px; }
+        .services-grid { grid-template-columns: 1fr; }
+        .process-list { grid-template-columns: 1fr; }
+        .product-grid { grid-template-columns: 1fr; }
+        .contact-grid { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body class="public-site">
     <header class="site-header">
       <div class="container nav">
-        <div class="brand">
+        <a href="#" class="brand" aria-label="Beranda Kambing Kamil">
           <span class="brand-mark">K</span>
           <span>Kambing Kamil</span>
-        </div>
-        <nav class="nav-menu" aria-label="Main menu">
-          <a href="#katalog">Pilihan kambing</a>
-          <a href="#cara-pesan">Cara pesan</a>
+        </a>
+        <nav class="nav-menu" aria-label="Menu utama">
+          <a href="#katalog">Katalog</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#proses">Proses</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontak">Kontak</a>
           <a href="#booking">Booking</a>
         </nav>
-        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-        <a href="login.html" class="btn btn-primary nav-cta">Masuk admin</a>
+        <button class="nav-toggle" aria-label="Buka menu">☰</button>
+        <a href="login.html" class="btn btn-primary nav-cta">Masuk Admin</a>
       </div>
     </header>
 
     <main>
-      <section class="hero">
+      <!-- Hero -->
+      <section class="hero reveal">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">Kambing Kamil · Peternakan & kurban</span>
-            <h1>Pilih kambing yang tepat. Kami bantu urus pesanannya.</h1>
+            <span class="hero-eyebrow">🐐 Peternakan Kambing Berkualitas</span>
+            <h1>Kambing siap kurban & aqiqah, dari peternakan langsung ke Anda.</h1>
             <p>
-              Lihat pilihan kambing, cek harga dan ketersediaannya, lalu ajukan booking langsung dari sini.
+              Pilih kambing yang tepat, cek ketersediaan, dan ajukan booking dengan DP 30% atau pelunasan langsung.
             </p>
             <div class="hero-actions">
-              <a href="#katalog" class="btn btn-primary">Lihat pilihan kambing</a>
-              <a href="#cara-pesan" class="btn btn-secondary">Cara pemesanan</a>
+              <a href="#katalog" class="btn btn-primary">Lihat Katalog Kambing</a>
+              <a href="#booking" class="btn btn-secondary">Ajukan Booking Sekarang</a>
             </div>
           </div>
-          <div class="hero-visual">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Capra_aegagrus_hircus_in_isla_Margarita.jpg/960px-Capra_aegagrus_hircus_in_isla_Margarita.jpg"
-              alt="Kambing berdiri di area terbuka"
-              fetchpriority="high"
-            />
-            <div class="hero-photo-caption">
-              <span>Pilihan kambing untuk kurban & aqiqah</span>
-              <span>01 / Katalog</span>
-            </div>
+          <div class="hero-visual reveal">
+            <div class="hero-image-block">Foto kambing belum tersedia</div>
+            <div class="hero-caption">Kambing premium siap dipesan</div>
           </div>
         </div>
       </section>
 
-      <section id="cara-pesan" class="section process-section">
+      <!-- Layanan -->
+      <section id="layanan" class="services reveal">
         <div class="container">
-          <div class="process-intro">
-            <span class="eyebrow">Mudah dan jelas</span>
-            <h2>Dari memilih sampai booking, tanpa langkah yang membingungkan.</h2>
+          <div class="section-heading reveal">
+            <span class="eyebrow">Layanan kami</span>
+            <h2>Lengkap untuk kebutuhan kambing Anda</h2>
+            <p>Dari penjualan, booking, hingga perawatan pakan.</p>
           </div>
-          <div class="process-list">
-            <article class="process-item">
-              <span>01</span>
-              <div>
-                <h3>Pilih kambing</h3>
-                <p>Lihat bobot, harga, dan status ketersediaan di katalog.</p>
-              </div>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <div class="service-icon">🐐</div>
+              <h3>Jual Kambing Berkualitas</h3>
+              <p>Kambing siap kurban, aqiqah, dan konsumsi dengan bobot dan jenis yang bervariasi.</p>
             </article>
-            <article class="process-item">
-              <span>02</span>
-              <div>
-                <h3>Isi permintaan booking</h3>
-                <p>Tentukan pilihan kambing dan tanggal yang diinginkan.</p>
-              </div>
+            <article class="service-card reveal">
+              <div class="service-icon">📋</div>
+              <h3>Booking & DP 30%</h3>
+              <p>Pesan kambing pilihan dengan sistem booking dan DP 30%, pelunasan sebelum pengiriman.</p>
             </article>
-            <article class="process-item">
-              <span>03</span>
-              <div>
-                <h3>Tunggu konfirmasi</h3>
-                <p>Permintaan tersimpan untuk ditinjau oleh admin peternakan.</p>
-              </div>
+            <article class="service-card reveal">
+              <div class="service-icon">🌿</div>
+              <h3>Perawatan & Pakan</h3>
+              <p>Pakan dan perawatan kambing yang terawat dengan baik untuk kualitas daging prima.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="katalog" class="section alt-bg">
+      <!-- Katalog -->
+      <section id="katalog" class="katalog reveal">
         <div class="container">
-          <div class="section-heading inline-heading">
-            <div>
-              <span class="eyebrow">Lihat sebelum memilih</span>
-              <h2>Pilihan kambing</h2>
-              <p class="catalog-note">Harga dan ketersediaan ditampilkan pada setiap pilihan.</p>
-            </div>
-            <a href="#booking" class="btn btn-secondary">Tanya atau booking</a>
+          <div class="section-heading reveal">
+            <span class="eyebrow">Katalog kambing</span>
+            <h2>Pilihan kambing tersedia</h2>
+            <p>Semua kambing siap dipesan dengan harga yang tertera.</p>
           </div>
-
           <div class="product-grid"></div>
           <p class="catalog-empty" id="catalogEmptyState" hidden>Saat ini belum ada kambing yang tersedia untuk booking. Silakan cek kembali nanti.</p>
         </div>
       </section>
 
-      <section id="booking" class="section booking-section">
-        <div class="container booking-grid">
-          <form class="booking-form" id="bookingForm">
-            <span class="eyebrow">Langkah berikutnya</span>
-            <h2>Ajukan booking</h2>
-            <p class="booking-intro">Isi detail berikut. Admin akan meninjau permintaan dan mengonfirmasi ketersediaan.</p>
-            <label>
-              Nama lengkap
-              <input type="text" name="name" placeholder="Masukkan nama" minlength="3" required />
-            </label>
-            <label>
-              Nomor WhatsApp
-              <input type="tel" name="phone" placeholder="Contoh: 081234567890" autocomplete="tel" required />
-            </label>
-            <label>
-              Pilih kambing
-              <select name="goat" required>
-                <option value="">-- Pilih kambing --</option>
-                <option value="Kambing Super A">Kambing Super A</option>
-                <option value="Kambing Betina B">Kambing Betina B</option>
-                <option value="Kambing Standar C">Kambing Standar C</option>
-              </select>
-            </label>
-            <label>
-              Tanggal pengiriman
-              <input type="date" name="date" required />
-            </label>
-            <label>
-              Rencana pembayaran
-              <select name="method" required>
-                <option value="DP">DP</option>
-                <option value="Lunas">Lunas</option>
-              </select>
-            </label>
-            <p class="booking-estimate" id="bookingEstimate" aria-live="polite">Pilih kambing untuk melihat estimasi pembayaran.</p>
-            <p class="form-error" id="bookingFormError" role="alert" hidden></p>
-            <button type="submit" class="btn btn-primary full">Ajukan booking</button>
-            <p class="form-note">Demo ini menyimpan booking di browser yang sedang digunakan.</p>
-          </form>
+      <!-- Proses -->
+      <section id="proses" class="process reveal">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Cara pesan</span>
+            <h2>Dari memilih sampai menerima kambing</h2>
+            <p>Proses pemesanan yang mudah dan transparan.</p>
+          </div>
+          <div class="process-list">
+            <article class="process-item reveal">
+              <div class="process-step">01</div>
+              <h3>Pilih kambing</h3>
+              <p>Lihat katalog kambing dan pilih yang sesuai dengan kebutuhan Anda.</p>
+            </article>
+            <article class="process-item reveal">
+              <div class="process-step">02</div>
+              <h3>Ajukan booking</h3>
+              <p>Isi formulir booking dengan DP 30% atau pelunasan lengkap.</p>
+            </article>
+            <article class="process-item reveal">
+              <div class="process-step">03</div>
+              <h3>Ambil kambing</h3>
+              <p>Setelah pelunasan, kambing siap diambil atau dikirim sesuai jadwal.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="operations-note">
+      <!-- FAQ -->
+      <section id="faq" class="faq reveal">
         <div class="container">
-          <div>
-            <span class="eyebrow">Untuk pengelola</span>
-            <h2>Kelola katalog dan booking di satu tempat.</h2>
-            <p>Admin dapat memeriksa permintaan, memperbarui status kambing, dan melihat transaksi yang dicatat pada perangkat ini.</p>
+          <div class="section-heading reveal">
+            <span class="eyebrow">Pertanyaan umum</span>
+            <h2>Pertanyaan yang sering diajukan</h2>
+            <p>Semua yang ingin Anda tahu tentang pemesanan kambing.</p>
           </div>
-          <div class="operations-actions">
-            <a href="login.html" class="btn btn-primary">Masuk admin</a>
-            <span>Data demo tersimpan di browser ini, belum tersinkron antarperangkat.</span>
+          <div class="faq-grid">
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                <span>Berapa DP yang harus dibayar?</span>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                DP adalah 30% dari harga kambing. Sisa pembayaran (pelunasan) dilakukan sebelum kambing dikirim atau diambil.
+              </div>
+            </div>
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                <span>Bagaimana cara pelunasan?</span>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Pelunasan dapat dilakukan setelah DP dikonfirmasi admin. Hubungi kami melalui kontak di bawah untuk melunasi.
+              </div>
+            </div>
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                <span>Apakah ada pengiriman?</span>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Ya, kami menyediakan pengiriman ke lokasi Anda. Biaya pengiriman disesuaikan dengan jarak dan dikonfirmasi saat booking.
+              </div>
+            </div>
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                <span>Apakah kambing siap kurban?</span>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Semua kambing di katalog adalah kambing sehat dan siap kurban maupun aqiqah, dengan bobot dan jenis yang bervariasi.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking -->
+      <section id="booking" class="booking-section reveal">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Ajukan pesanan</span>
+            <h2>Booking kambing Anda</h2>
+            <p>Isi detail pemesanan dan kami akan segera menanggapi.</p>
+          </div>
+          <div class="booking-form-wrap reveal">
+            <form class="booking-form" id="bookingForm">
+              <label>
+                Nama lengkap
+                <input type="text" name="name" placeholder="Masukkan nama" minlength="3" required />
+              </label>
+              <label>
+                Nomor WhatsApp
+                <input type="tel" name="phone" placeholder="Contoh: 081234567890" autocomplete="tel" required />
+              </label>
+              <label>
+                Pilih kambing
+                <select name="goat" required>
+                  <option value="">-- Pilih kambing --</option>
+                </select>
+              </label>
+              <label>
+                Tanggal pengiriman
+                <input type="date" name="date" required />
+              </label>
+              <label>
+                Rencana pembayaran
+                <select name="method" required>
+                  <option value="DP">DP 30%</option>
+                  <option value="Lunas">Lunas</option>
+                </select>
+              </label>
+              <p class="booking-estimate" id="bookingEstimate" aria-live="polite">Pilih kambing untuk melihat estimasi pembayaran.</p>
+              <p class="form-error" id="bookingFormError" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-full">Ajukan Booking</button>
+              <p class="form-note">Demo ini menyimpan booking di browser yang sedang digunakan.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontak -->
+      <section id="kontak" class="contact reveal">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <h2>Hubungi kami</h2>
+              <p>Pertanyaan, konsultasi, atau ingin langsung order? Hubungi peternakan Kambing Kamil.</p>
+              <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                  <h4>Lokasi</h4>
+                  <p>Peternakan Kambing Kamil</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div>
+                  <h4>Telepon</h4>
+                  <p>0812-3456-7890</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div>
+                  <h4>Email</h4>
+                  <p>hello@kambingkamil.id</p>
+                </div>
+              </div>
+              <a href="#booking" class="btn btn-primary btn-block">Ajukan Booking Sekarang</a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer reveal">
       <div class="container footer-wrap">
-        <div>
-          <div class="brand footer-brand">
-            <span class="brand-mark">K</span>
-            <span>Kambing Kamil</span>
-          </div>
-          <p>Katalog kambing dan pencatatan booking untuk Kambing Kamil.</p>
-        </div>
+        <a href="#" class="footer-brand" aria-label="Beranda Kambing Kamil">
+          <span class="brand-mark">K</span>
+          <span>Kambing Kamil</span>
+        </a>
+        <p>Peternakan kambing berkualitas untuk kebutuhan kurban dan aqiqah Anda.</p>
+        <div class="footer-divider"></div>
         <div class="footer-links">
-          <a href="#katalog">Pilihan kambing</a>
+          <a href="#katalog">Katalog</a>
           <a href="#booking">Booking</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontak">Kontak</a>
+          <a href="login.html" class="footer-admin">Admin &rarr; <span>Masuk ke dashboard</span></a>
           <a href="https://github.com/LevMoriarty20/project-website" target="_blank" rel="noopener noreferrer">Repository GitHub</a>
         </div>
       </div>
@@ -194,5 +981,16 @@
     <script src="js/feed.js"></script>
     <script src="js/booking-detail.js"></script>
     <script src="js/app.js"></script>
+    <script>
+      // FAQ accordion (inline, tidak mengubah file JS)
+      document.querySelectorAll('.faq-question').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const open = item.classList.toggle('open');
+          const toggle = btn.querySelector('.faq-toggle');
+          if (toggle) toggle.textContent = open ? '−' : '+';
+        });
+      });
+    </script>
   </body>
 </html>
