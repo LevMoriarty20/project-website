@@ -155,13 +155,40 @@ const initBookingForm = () => {
   bookingForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const formData = new FormData(bookingForm);
+    const name = String(formData.get('name') || '').trim();
+    const phone = String(formData.get('phone') || '').trim();
+    const goat = String(formData.get('goat') || '');
+    const date = String(formData.get('date') || '');
+    const method = String(formData.get('method') || 'DP');
+
+    if (!name) {
+      showToast('Nama lengkap harus diisi.', 'error');
+      bookingForm.elements.namedItem('name')?.focus();
+      return;
+    }
+    if (!/^(\+?62|0)[0-9\s\-]{7,13}$/.test(phone)) {
+      showToast('Masukkan nomor WhatsApp yang valid.', 'error');
+      bookingForm.elements.namedItem('phone')?.focus();
+      return;
+    }
+    if (!goat) {
+      showToast('Pilih kambing yang ingin dipesan.', 'error');
+      bookingForm.elements.namedItem('goat')?.focus();
+      return;
+    }
+    if (!date) {
+      showToast('Pilih tanggal pengiriman.', 'error');
+      bookingForm.elements.namedItem('date')?.focus();
+      return;
+    }
+
     const booking = {
       id: `BK-${Date.now()}`,
-      name: String(formData.get('name') || '').trim(),
-      phone: String(formData.get('phone') || '').trim(),
-      goat: String(formData.get('goat') || ''),
-      date: String(formData.get('date') || ''),
-      method: String(formData.get('method') || 'DP'),
+      name,
+      phone,
+      goat,
+      date,
+      method,
       status: 'Menunggu',
       createdAt: new Date().toISOString()
     };
