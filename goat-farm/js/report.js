@@ -1,7 +1,5 @@
-import { getTransactions, storageKeys } from './store.js';
-import { formatCurrency, initShared, renderSalesChart } from './ui.js';
-
-export const renderFinancialReport = () => {
+// Laporan keuangan.
+const renderFinancialReport = () => {
   const activityList = document.getElementById('reportActivityList');
   if (!activityList) return;
   const transactions = getTransactions();
@@ -57,14 +55,3 @@ export const renderFinancialReport = () => {
   );
 };
 
-export const initReport = () => {
-  renderFinancialReport();
-  document.getElementById('printReport')?.addEventListener('click', () => window.print());
-  window.addEventListener('storage', (event) => {
-    if (event.key !== storageKeys.transactions) return;
-    renderFinancialReport();
-  });
-};
-
-initShared();
-initReport();

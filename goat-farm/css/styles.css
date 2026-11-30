@@ -3735,3 +3735,28 @@ body.cashier-page {
   background: var(--bg);
   color: var(--text);
 }
+
+/* Estimasi pembayaran dan pesan error form booking */
+.booking-estimate {
+  margin: 0;
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+[data-theme="dark"] .form-error {
+  background: #3b1212;
+  color: #fecaca;
+}
+
+:focus-visible {
+  outline: 3px solid #16a34a;
+  outline-offset: 2px;
+}

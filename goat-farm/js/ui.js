@@ -1,28 +1,5 @@
-import { storageKeys, synchronizeInventoryStatus } from './store.js';
-import { signOut } from './auth.js';
-
-export const formatCurrency = (value) => new Intl.NumberFormat('id-ID', {
-  style: 'currency',
-  currency: 'IDR',
-  maximumFractionDigits: 0
-}).format(value);
-
-export const compactCurrency = (amount) => {
-  if (amount >= 1000000) return `Rp ${(amount / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 1 })}Jt`;
-  return formatCurrency(amount);
-};
-
-export const statusClass = (status) => {
-  if (status === 'Tersedia') return 'available';
-  if (status === 'Terjual' || status === 'Lunas') return 'sold';
-  if (status === 'Booked' || String(status).startsWith('DP')) return 'booked';
-  if (status === 'Dibatalkan') return 'cancelled';
-  return 'pending';
-};
-
-let toastTimeoutId;
-
-export const showToast = (message, type = 'success') => {
+// Komponen UI bersama: toast, tema, navigasi, animasi, helper tampilan.
+const showToast = (message, type = 'success') => {
   let toast = document.getElementById('toast');
   if (!toast) {
     toast = document.createElement('div');
@@ -35,11 +12,11 @@ export const showToast = (message, type = 'success') => {
   toast.textContent = message;
   toast.dataset.type = type;
   toast.classList.add('show');
-  clearTimeout(toastTimeoutId);
-  toastTimeoutId = setTimeout(() => toast.classList.remove('show'), 3000);
+  clearTimeout(showToast.timeoutId);
+  showToast.timeoutId = setTimeout(() => toast.classList.remove('show'), 3000);
 };
 
-export const setTheme = (theme) => {
+const setTheme = (theme) => {
   document.documentElement.dataset.theme = theme;
   try {
     localStorage.setItem(storageKeys.theme, theme);
@@ -55,17 +32,15 @@ export const setTheme = (theme) => {
   }
 };
 
-export const initializeTheme = () => {
+const initializeTheme = () => {
   let savedTheme = 'light';
   try {
     savedTheme = localStorage.getItem(storageKeys.theme) || 'light';
   } catch (error) {
     console.error('Preferensi tema tidak dapat dibaca.', error);
   }
-  const theme = savedTheme === 'dark' ? 'dark' : 'light';
-  setTheme(theme);
+  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
-  if (document.getElementById('themeToggle')) return;
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.id = 'themeToggle';
@@ -74,14 +49,16 @@ export const initializeTheme = () => {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
   document.body.append(toggle);
-  setTheme(theme);
+  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
 };
 
-export const initNavigation = () => {
-  const navToggle = document.querySelector('.nav-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-  if (!navToggle || !navMenu) return;
+initializeTheme();
+synchronizeInventoryStatus();
 
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.querySelector('.nav-menu');
+
+if (navToggle && navMenu) {
   navToggle.setAttribute('aria-expanded', 'false');
   navToggle.addEventListener('click', () => {
     const isOpen = navMenu.classList.toggle('is-open');
@@ -93,43 +70,37 @@ export const initNavigation = () => {
       navToggle.setAttribute('aria-expanded', 'false');
     });
   });
-};
+}
 
-export const initReveal = () => {
-  const revealElements = document.querySelectorAll('.reveal:not(.is-visible)');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-    revealElements.forEach((element) => observer.observe(element));
-  } else {
-    revealElements.forEach((element) => element.classList.add('is-visible'));
-  }
-};
-
-export const initLogout = () => {
-  document.querySelectorAll('[data-logout]').forEach((button) => {
-    button.addEventListener('click', () => {
-      signOut();
-      window.location.href = 'login.html';
+const revealElements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
     });
-  });
+  }, { threshold: 0.14 });
+  revealElements.forEach((element) => observer.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add('is-visible'));
+}
+
+
+const statusClass = (status) => {
+  if (status === 'Tersedia') return 'available';
+  if (status === 'Terjual' || status === 'Lunas' || status === 'Dibatalkan') return 'sold';
+  if (status === 'Booked' || status.startsWith('DP')) return 'booked';
+  return 'pending';
 };
 
-export const initShared = () => {
-  initializeTheme();
-  synchronizeInventoryStatus();
-  initNavigation();
-  initReveal();
-  initLogout();
+const compactCurrency = (amount) => {
+  if (amount >= 1000000) return `Rp ${(amount / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 1 })}Jt`;
+  return formatCurrency(amount);
 };
 
-export const getDailySales = (transactions) => {
+const getDailySales = (transactions) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const totals = Array(7).fill(0);
@@ -143,7 +114,7 @@ export const getDailySales = (transactions) => {
   return { totals, today };
 };
 
-export const renderSalesChart = (chart, labels, emptyState, transactions, caption) => {
+const renderSalesChart = (chart, labels, emptyState, transactions, caption) => {
   if (!chart) return;
   const { totals, today } = getDailySales(transactions);
   const maxTotal = Math.max(...totals);
@@ -167,3 +138,17 @@ export const renderSalesChart = (chart, labels, emptyState, transactions, captio
   if (emptyState) emptyState.hidden = hasSales;
   if (caption) caption.textContent = hasSales ? '7 hari terakhir' : 'Belum ada penjualan';
 };
+
+
+// Gambar eksternal yang gagal dimuat diganti placeholder agar layout tidak rusak.
+const IMAGE_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#e5e7eb"/>' +
+  '<text x="50%" y="50%" fill="#6b7280" font-family="sans-serif" font-size="24" text-anchor="middle">Foto belum tersedia</text></svg>'
+);
+document.addEventListener('error', (event) => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && !image.dataset.fallback) {
+    image.dataset.fallback = 'true';
+    image.src = IMAGE_PLACEHOLDER;
+  }
+}, true);

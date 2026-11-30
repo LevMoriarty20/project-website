@@ -1,14 +1,5 @@
-import {
-  getGoats,
-  getBookings,
-  getTransactions,
-  storageKeys,
-  writeStore
-} from './store.js';
-import { compactCurrency, initShared, renderSalesChart, showToast, statusClass } from './ui.js';
-import { requireAdmin } from './auth.js';
-
-export const renderAdminDashboard = () => {
+// Dashboard admin, form kambing, hapus, dan ekspor CSV.
+const renderAdminDashboard = () => {
   const tableBody = document.getElementById('goatTableBody');
   if (!tableBody) return;
 
@@ -104,10 +95,9 @@ export const renderAdminDashboard = () => {
   );
 };
 
-const initGoatForm = () => {
-  const goatForm = document.getElementById('goatForm');
-  if (!goatForm) return;
 
+const goatForm = document.getElementById('goatForm');
+if (goatForm) {
   const params = new URLSearchParams(window.location.search);
   const editingCode = params.get('kode');
   const goats = getGoats();
@@ -166,6 +156,14 @@ const initGoatForm = () => {
       notes: String(formData.get('catatan') || '').trim(),
       createdAt: existingGoat?.createdAt || new Date().toISOString()
     };
+    if (!/^K-\d{3,4}$/.test(goat.code)) {
+      showToast('Kode kambing harus berformat K-123 (3-4 angka).', 'error');
+      return;
+    }
+    if (goat.name.length < 3) {
+      showToast('Nama kambing minimal 3 karakter.', 'error');
+      return;
+    }
     try {
       const currentGoats = getGoats();
       if (currentGoats.some((item) =>
@@ -193,64 +191,52 @@ const initGoatForm = () => {
       showToast(error.message, 'error');
     }
   });
-};
+}
 
-const initInventoryActions = () => {
-  document.getElementById('goatTableBody')?.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-delete-goat]');
-    if (!button) return;
+document.getElementById('goatTableBody')?.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-delete-goat]');
+  if (!button) return;
 
-    const code = button.dataset.deleteGoat;
-    const goat = getGoats().find((item) => item.code === code);
-    if (!goat) {
-      showToast('Data kambing tidak ditemukan.', 'error');
-      return;
-    }
-    if (!window.confirm(`Hapus ${goat.name} (${goat.code})?`)) return;
+  const code = button.dataset.deleteGoat;
+  const goat = getGoats().find((item) => item.code === code);
+  if (!goat) {
+    showToast('Data kambing tidak ditemukan.', 'error');
+    return;
+  }
+  if (!window.confirm(`Hapus ${goat.name} (${goat.code})?`)) return;
 
-    const hasBooking = getBookings().some((booking) => booking.goat === goat.name);
-    const hasSale = getTransactions().some((transaction) =>
-      (transaction.items || []).some((item) => item.name === goat.name)
-    );
-    if (hasBooking || hasSale) {
-      showToast('Kambing tidak dapat dihapus karena memiliki riwayat booking atau transaksi.', 'error');
-      return;
-    }
+  const hasBooking = getBookings().some((booking) => booking.goat === goat.name);
+  const hasSale = getTransactions().some((transaction) =>
+    (transaction.items || []).some((item) => item.name === goat.name)
+  );
+  if (hasBooking || hasSale) {
+    showToast('Kambing tidak dapat dihapus karena memiliki riwayat booking atau transaksi.', 'error');
+    return;
+  }
 
-    try {
-      writeStore(storageKeys.goats, getGoats().filter((item) => item.code !== code));
-      renderAdminDashboard();
-      showToast(`${goat.name} berhasil dihapus.`);
-    } catch (error) {
-      showToast(error.message, 'error');
-    }
-  });
-
-  document.querySelector('[data-export-goats]')?.addEventListener('click', () => {
-    const goats = getGoats();
-    const rows = [['Kode', 'Nama', 'Jenis', 'Berat (kg)', 'Usia (bulan)', 'Kelamin', 'Harga', 'Status'], ...goats.map((goat) => [
-      goat.code, goat.name, goat.type, goat.weight, goat.age, goat.gender, goat.price, goat.status
-    ])];
-    const csv = rows.map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
-    link.download = 'inventaris-kambing.csv';
-    link.click();
-    URL.revokeObjectURL(link.href);
-    showToast('Data inventaris berhasil diekspor.');
-  });
-};
-
-export const initAdmin = () => {
-  renderAdminDashboard();
-  initGoatForm();
-  initInventoryActions();
-  window.addEventListener('storage', (event) => {
-    if (![storageKeys.goats, storageKeys.bookings, storageKeys.transactions, storageKeys.feedStock].includes(event.key)) return;
+  try {
+    writeStore(storageKeys.goats, getGoats().filter((item) => item.code !== code));
     renderAdminDashboard();
-  });
-};
+    renderPublicOverview();
+    showToast(`${goat.name} berhasil dihapus.`);
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+});
 
-initShared();
-if (!requireAdmin()) return;
-initAdmin();
+document.querySelector('[data-export-goats]')?.addEventListener('click', () => {
+  const goats = getGoats();
+  const rows = [['Kode', 'Nama', 'Jenis', 'Berat (kg)', 'Usia (bulan)', 'Kelamin', 'Harga', 'Status'], ...goats.map((goat) => [
+    goat.code, goat.name, goat.type, goat.weight, goat.age, goat.gender, goat.price, goat.status
+  ])];
+  const csv = rows.map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
+  link.download = 'inventaris-kambing.csv';
+  link.click();
+  URL.revokeObjectURL(link.href);
+  showToast('Data inventaris berhasil diekspor.');
+});
+
+document.getElementById('printReport')?.addEventListener('click', () => window.print());
+

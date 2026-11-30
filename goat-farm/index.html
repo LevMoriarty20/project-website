@@ -15,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/auth.js"></script>
   </head>
   <body class="public-site">
     <header class="site-header">
@@ -104,7 +105,7 @@
             <a href="#booking" class="btn btn-secondary">Tanya atau booking</a>
           </div>
 
-          <div class="product-grid" id="productGrid"></div>
+          <div class="product-grid"></div>
           <p class="catalog-empty" id="catalogEmptyState" hidden>Saat ini belum ada kambing yang tersedia untuk booking. Silakan cek kembali nanti.</p>
         </div>
       </section>
@@ -117,11 +118,11 @@
             <p class="booking-intro">Isi detail berikut. Admin akan meninjau permintaan dan mengonfirmasi ketersediaan.</p>
             <label>
               Nama lengkap
-              <input type="text" name="name" placeholder="Masukkan nama" required />
+              <input type="text" name="name" placeholder="Masukkan nama" minlength="3" required />
             </label>
             <label>
               Nomor WhatsApp
-              <input type="tel" name="phone" placeholder="Contoh: 081234567890" autocomplete="tel" />
+              <input type="tel" name="phone" placeholder="Contoh: 081234567890" autocomplete="tel" required />
             </label>
             <label>
               Pilih kambing
@@ -143,6 +144,8 @@
                 <option value="Lunas">Lunas</option>
               </select>
             </label>
+            <p class="booking-estimate" id="bookingEstimate" aria-live="polite">Pilih kambing untuk melihat estimasi pembayaran.</p>
+            <p class="form-error" id="bookingFormError" role="alert" hidden></p>
             <button type="submit" class="btn btn-primary full">Ajukan booking</button>
             <p class="form-note">Demo ini menyimpan booking di browser yang sedang digunakan.</p>
           </form>
@@ -181,25 +184,15 @@
       </div>
     </footer>
 
-    <div class="modal hidden" id="productModal" aria-hidden="true">
-      <div class="modal-backdrop" data-close="true"></div>
-      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="modal-close" aria-label="Tutup modal">×</button>
-        <div class="modal-content">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Capra_aegagrus_hircus_in_isla_Margarita.jpg/960px-Capra_aegagrus_hircus_in_isla_Margarita.jpg" alt="Detail kambing" id="modalImage" />
-          <div class="modal-body">
-            <span class="eyebrow">Kambing unggulan</span>
-            <h3 id="modalTitle">Kambing Super A</h3>
-            <p class="modal-price" id="modalPrice">Rp 8.900.000</p>
-            <p id="modalDesc">Bobot 38 kg, sehat, siap kurban, kualitas daging tebal dan lembut.</p>
-            <button class="btn btn-primary modal-order" type="button">Pilih kambing ini</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="toast" id="toast" aria-live="polite"></div>
 
-    <script type="module" src="js/main.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="js/booking-detail.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

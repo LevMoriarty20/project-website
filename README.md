@@ -1,85 +1,71 @@
 # Kambing Kamil
 
-Proyek UTS Pemrograman Website: prototipe website peternakan kambing untuk menampilkan katalog dan mencatat proses booking serta operasional sederhana.
+Proyek UTS Pemrograman Website: prototipe website peternakan kambing untuk menampilkan katalog, menerima booking, dan mengelola operasional sederhana (inventaris, kasir, stok pakan, laporan).
 
-**Repository GitHub:** [LevMoriarty20/project-website](https://github.com/LevMoriarty20/project-website)
+**Demo:** https://levmoriarty20.github.io/project-website/
+**Repository:** [LevMoriarty20/project-website](https://github.com/LevMoriarty20/project-website)
 
 ## Fitur
 
-- Katalog kambing, detail produk, dan formulir booking.
-- Katalog publik yang dihasilkan secara dinamis dari data kambing.
-- Dashboard inventaris dengan pencarian, tambah, edit, hapus, dan ekspor data kambing.
-- Guard login admin untuk mengakses halaman admin.
-- Halaman kasir dengan keranjang, metode pembayaran, validasi pembayaran tunai, dan cetak struk.
-- Pelunasan dan pembatalan booking dari halaman detail booking.
-- Validasi formulir booking dan login.
-- Pencatatan stok pakan, konfirmasi DP, serta ringkasan laporan penjualan.
+**Publik**
+- Katalog kambing dirender dari data inventaris, jadi kambing baru dari admin langsung tampil.
+- Halaman detail kambing, form booking dengan validasi (nama, nomor WhatsApp, tanggal) dan estimasi DP 30%.
+
+**Admin** (wajib login)
+- Dashboard inventaris: cari, tambah, edit, hapus, ekspor CSV.
+- Detail booking: konfirmasi DP, konfirmasi pelunasan (otomatis tercatat ke laporan), pembatalan (kambing tersedia kembali).
+- Kasir: keranjang, metode pembayaran, validasi uang tunai, cetak struk.
+- Stok pakan dengan peringatan stok menipis, serta laporan keuangan.
 - Tema terang/gelap dan tata letak responsif.
 
-Nama kambing pada data yang sudah dibuat tidak dapat diubah melalui form edit agar tetap konsisten dengan katalog. Penghapusan diblokir jika kambing memiliki riwayat booking atau transaksi.
+Aturan data: nama kambing tidak dapat diubah setelah dibuat, dan kambing dengan riwayat booking atau transaksi tidak dapat dihapus.
 
 ## Cara menjalankan
 
 1. Clone atau unduh repository ini.
-2. Buka folder `goat-farm` di VS Code.
-3. Jalankan `index.html` dengan ekstensi Live Server, atau buka file tersebut di browser.
-4. Untuk melihat dashboard admin, buka `login.html` dan gunakan akun demo berikut:
+2. Buka folder `goat-farm` di VS Code, jalankan `index.html` dengan Live Server, atau buka langsung di browser.
+3. Dashboard admin: buka `login.html`, akun demo:
    - Email: `admin@kambingkamil.id`
    - Password: `admin123`
 
-Proyek ini berupa frontend statis dan tidak memerlukan instalasi dependency atau server backend.
+Tidak perlu instalasi dependency atau server backend.
 
-## Penyimpanan dan batasan demo
+## Alur uji cepat
 
-Data contoh dan perubahan disimpan di `localStorage` browser. Data hanya tersedia di browser/perangkat yang sama dan dapat hilang jika penyimpanan browser dihapus. Belum ada database, sinkronisasi antarperangkat, ataupun autentikasi server; akun demo tidak boleh digunakan untuk melindungi data nyata.
+1. Login admin → **Tambah kambing** (kode format `K-301`) → kambing muncul di katalog.
+2. Buka katalog → booking kambing tersebut → muncul di dashboard sebagai *Menunggu*.
+3. Detail booking → **Konfirmasi DP** → **Konfirmasi pelunasan** → transaksi masuk ke **Laporan**.
+4. Booking lain → **Batalkan booking** → kambing kembali *Tersedia*.
+5. Akses `admin.html` tanpa login → otomatis diarahkan ke `login.html`.
 
 ## Struktur
 
-```text
-.
-├── docs/
-│   ├── blueprint.html
-│   └── screenshots/
-│       ├── cara-pesan.png
-│       ├── dashboard-admin.png
-│       ├── form-booking.png
-│       ├── kasir.png
-│       ├── katalog-kambing.png
-│       ├── landing-page.png
-│       ├── laporan-keuangan.png
-│       ├── login-admin.png
-│       ├── stok-pakan.png
-│       └── tambah-kambing.png
-├── goat-farm/
-│   ├── admin.html
-│   ├── booking-detail.html
-│   ├── detail.html
-│   ├── index.html
-│   ├── kasir.html
-│   ├── laporan.html
-│   ├── login.html
-│   ├── stok-pakan.html
-│   ├── tambah-kambing.html
-│   ├── css/
-│   │   └── styles.css
-│   └── js/
-│       ├── admin.js
-│       ├── auth.js
-│       ├── booking.js
-│       ├── catalog.js
-│       ├── detail.js
-│       ├── feed.js
-│       ├── kasir.js
-│       ├── login.js
-│       ├── main.js
-│       ├── report.js
-│       ├── store.js
-│       └── ui.js
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-└── README.md
 ```
+.
+├── .github/workflows/pages.yml   # deploy otomatis ke GitHub Pages
+├── docs/
+│   ├── blueprint.html            # dokumen perancangan
+│   └── screenshots/              # gambar untuk README
+└── goat-farm/
+    ├── *.html                    # halaman publik dan admin
+    ├── css/styles.css
+    └── js/
+        ├── auth.js               # login, logout, guard admin
+        ├── storage.js            # localStorage, data demo, helper
+        ├── ui.js                 # toast, tema, navigasi, helper tampilan
+        ├── catalog.js            # katalog dan form booking
+        ├── booking-detail.js     # DP, pelunasan, pembatalan
+        ├── admin.js              # dashboard dan CRUD kambing
+        ├── feed.js               # stok pakan
+        ├── report.js             # laporan keuangan
+        ├── kasir.js              # halaman kasir
+        ├── detail.js             # detail kambing
+        └── app.js                # render awal dan API global
+```
+
+## Penyimpanan dan batasan demo
+
+Data disimpan di `localStorage` browser: hanya ada di perangkat yang sama dan hilang jika penyimpanan browser dihapus. Login dicek di sisi klien (tanpa server), jadi hanya untuk demo dan tidak boleh dipakai melindungi data nyata. Belum ada database atau sinkronisasi antarperangkat.
 
 ## Screenshot aplikasi
 
@@ -131,12 +117,6 @@ Screenshot berikut diambil dari tampilan aktual aplikasi.
 
 ## Deployment
 
-Aplikasi ini di-deploy melalui GitHub Pages menggunakan GitHub Actions. Workflow berada di `.github/workflows/deploy.yml` dan akan mem-build serta mem-publish folder `goat-farm` ke GitHub Pages setiap kali push ke branch `main` (secara manual juga tersedia melalui `workflow_dispatch`).
+Situs dipublikasikan lewat GitHub Pages memakai workflow `.github/workflows/pages.yml` (folder `goat-farm` sebagai root situs).
 
-Aktifkan GitHub Pages pada pengaturan repository dengan memilih source "GitHub Actions" agar deployment dapat berjalan.
-
-Tautan deployment akan tersedia setelah workflow pertama kali berjalan.
-
-## Catatan pengembangan
-
-Agar progres pengerjaan terlihat, buat commit terpisah untuk perubahan yang bermakna (misalnya fitur, perbaikan bug, dan dokumentasi), bukan satu commit besar di akhir.
+Aktivasi sekali saja: **Settings → Pages → Source: GitHub Actions**, lalu push ke `main`. Alamat: https://levmoriarty20.github.io/project-website/

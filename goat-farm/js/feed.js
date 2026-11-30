@@ -1,12 +1,5 @@
-import {
-  getFeedActivity,
-  getFeedStock,
-  storageKeys,
-  writeStore
-} from './store.js';
-import { initShared, showToast } from './ui.js';
-
-export const renderFeedStock = () => {
+// Stok pakan.
+const renderFeedStock = () => {
   const tableBody = document.getElementById('feedStockTable');
   if (!tableBody) return;
   const stock = getFeedStock();
@@ -83,64 +76,55 @@ export const renderFeedStock = () => {
   }
 };
 
-export const initFeed = () => {
+renderFeedStock();
+
+document.getElementById('stockFilter')?.addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  const showLowOnly = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(showLowOnly));
+  button.textContent = showLowOnly ? 'Tampilkan semua' : 'Stok menipis';
   renderFeedStock();
+});
 
-  document.getElementById('stockFilter')?.addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    const showLowOnly = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(showLowOnly));
-    button.textContent = showLowOnly ? 'Tampilkan semua' : 'Stok menipis';
+const stockDialog = document.getElementById('stockDialog');
+document.getElementById('openStockModal')?.addEventListener('click', () => {
+  renderFeedStock();
+  stockDialog.showModal();
+});
+document.getElementById('closeStockModal')?.addEventListener('click', () => stockDialog.close());
+document.getElementById('cancelStockModal')?.addEventListener('click', () => stockDialog.close());
+stockDialog?.addEventListener('click', (event) => {
+  if (event.target === stockDialog) stockDialog.close();
+});
+
+const stockForm = document.getElementById('stockForm');
+stockForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const formData = new FormData(stockForm);
+  const quantity = Number(formData.get('quantity'));
+  const stock = getFeedStock();
+  const item = stock.find((entry) => entry.id === formData.get('item'));
+  if (!item || !Number.isFinite(quantity) || quantity <= 0) {
+    showToast('Pilih bahan dan masukkan jumlah stok yang valid.', 'error');
+    return;
+  }
+  item.quantity = Number((Number(item.quantity) + quantity).toFixed(2));
+  const activity = getFeedActivity();
+  activity.unshift({
+    name: item.name,
+    quantity,
+    unit: item.unit,
+    createdAt: new Date().toISOString()
+  });
+  try {
+    writeStore(storageKeys.feedStock, stock);
+    writeStore(storageKeys.feedActivity, activity);
     renderFeedStock();
-  });
+    stockForm.reset();
+    stockDialog.close();
+    showToast(`${item.name} berhasil ditambahkan.`);
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+});
 
-  const stockDialog = document.getElementById('stockDialog');
-  document.getElementById('openStockModal')?.addEventListener('click', () => {
-    renderFeedStock();
-    stockDialog.showModal();
-  });
-  document.getElementById('closeStockModal')?.addEventListener('click', () => stockDialog.close());
-  document.getElementById('cancelStockModal')?.addEventListener('click', () => stockDialog.close());
-  stockDialog?.addEventListener('click', (event) => {
-    if (event.target === stockDialog) stockDialog.close();
-  });
-
-  const stockForm = document.getElementById('stockForm');
-  stockForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(stockForm);
-    const quantity = Number(formData.get('quantity'));
-    const stock = getFeedStock();
-    const item = stock.find((entry) => entry.id === formData.get('item'));
-    if (!item || !Number.isFinite(quantity) || quantity <= 0) {
-      showToast('Pilih bahan dan masukkan jumlah stok yang valid.', 'error');
-      return;
-    }
-    item.quantity = Number((Number(item.quantity) + quantity).toFixed(2));
-    const activity = getFeedActivity();
-    activity.unshift({
-      name: item.name,
-      quantity,
-      unit: item.unit,
-      createdAt: new Date().toISOString()
-    });
-    try {
-      writeStore(storageKeys.feedStock, stock);
-      writeStore(storageKeys.feedActivity, activity);
-      renderFeedStock();
-      stockForm.reset();
-      stockDialog.close();
-      showToast(`${item.name} berhasil ditambahkan.`);
-    } catch (error) {
-      showToast(error.message, 'error');
-    }
-  });
-
-  window.addEventListener('storage', (event) => {
-    if (![storageKeys.feedStock, storageKeys.feedActivity].includes(event.key)) return;
-    renderFeedStock();
-  });
-};
-
-initShared();
-initFeed();
