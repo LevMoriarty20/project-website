@@ -13,7 +13,7 @@ const payButton = document.getElementById('payButton');
 const cartCountEl = document.querySelector('.cart-count');
 const searchInput = document.getElementById('cashierSearch');
 const emptyState = document.getElementById('cashierEmptyState');
-const taxRate = 0;
+// Tax tidak dipungut di halaman kasir (sesi klien)
 const availableGoats = window.KambingApp.readGoats().filter((goat) => goat.status === 'Tersedia');
 
 const renderProducts = () => {
@@ -89,7 +89,7 @@ const renderCart = () => {
   }
 
   const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  const tax = Math.round(subtotal * taxRate);
+  const tax = 0;
   const total = subtotal + tax;
   const cash = Number(cashInput.value || 0);
   subtotalEl.textContent = formatCurrency(subtotal);
@@ -138,7 +138,7 @@ payButton.addEventListener('click', () => {
     return;
   }
   const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  const tax = Math.round(subtotal * taxRate);
+  const tax = 0;
   const total = subtotal + tax;
   const cash = Number(cashInput.value || 0);
   if (paymentMethod.value === 'Tunai' && cash < total) {
