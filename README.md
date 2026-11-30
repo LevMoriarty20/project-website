@@ -15,7 +15,7 @@ Proyek UTS Pemrograman Website: prototipe website peternakan kambing untuk menam
 - Dashboard inventaris: cari, tambah, edit, hapus, ekspor CSV.
 - Detail booking: konfirmasi DP, konfirmasi pelunasan (otomatis tercatat ke laporan), pembatalan (kambing tersedia kembali).
 - Kasir: keranjang, metode pembayaran, validasi uang tunai, cetak struk.
-- Stok pakan dengan peringatan stok menipis, serta laporan keuangan.
+- Stok pakan: tambah, kurangi, edit nama/satuan, hapus pakan (dengan konfirmasi), dan tampilkan tabel riwayat pergerakan stok (tanggal, jenis pakan, aksi, jumlah, stok akhir). Penyimpanan di localStorage. Tandai stok menipis (bawah ambang 10) dengan badge warna. Terintegrasi dengan laporan keuangan.
 - Tema terang/gelap dan tata letak responsif.
 
 Aturan data: nama kambing tidak dapat diubah setelah dibuat, dan kambing dengan riwayat booking atau transaksi tidak dapat dihapus.
