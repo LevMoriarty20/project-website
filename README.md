@@ -7,8 +7,12 @@ Proyek UTS Pemrograman Website: prototipe website peternakan kambing untuk menam
 ## Fitur
 
 - Katalog kambing, detail produk, dan formulir booking.
+- Katalog publik yang dihasilkan secara dinamis dari data kambing.
 - Dashboard inventaris dengan pencarian, tambah, edit, hapus, dan ekspor data kambing.
+- Guard login admin untuk mengakses halaman admin.
 - Halaman kasir dengan keranjang, metode pembayaran, validasi pembayaran tunai, dan cetak struk.
+- Pelunasan dan pembatalan booking dari halaman detail booking.
+- Validasi formulir booking dan login.
 - Pencatatan stok pakan, konfirmasi DP, serta ringkasan laporan penjualan.
 - Tema terang/gelap dan tata letak responsif.
 
@@ -32,18 +36,49 @@ Data contoh dan perubahan disimpan di `localStorage` browser. Data hanya tersedi
 ## Struktur
 
 ```text
-goat-farm/
-├── index.html
-├── detail.html
-├── login.html
-├── admin.html
-├── tambah-kambing.html
-├── booking-detail.html
-├── kasir.html
-├── stok-pakan.html
-├── laporan.html
-├── styles.css
-└── script.js
+.
+├── docs/
+│   ├── blueprint.html
+│   └── screenshots/
+│       ├── cara-pesan.png
+│       ├── dashboard-admin.png
+│       ├── form-booking.png
+│       ├── kasir.png
+│       ├── katalog-kambing.png
+│       ├── landing-page.png
+│       ├── laporan-keuangan.png
+│       ├── login-admin.png
+│       ├── stok-pakan.png
+│       └── tambah-kambing.png
+├── goat-farm/
+│   ├── admin.html
+│   ├── booking-detail.html
+│   ├── detail.html
+│   ├── index.html
+│   ├── kasir.html
+│   ├── laporan.html
+│   ├── login.html
+│   ├── stok-pakan.html
+│   ├── tambah-kambing.html
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── admin.js
+│       ├── auth.js
+│       ├── booking.js
+│       ├── catalog.js
+│       ├── detail.js
+│       ├── feed.js
+│       ├── kasir.js
+│       ├── login.js
+│       ├── main.js
+│       ├── report.js
+│       ├── store.js
+│       └── ui.js
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+└── README.md
 ```
 
 ## Screenshot aplikasi
@@ -52,51 +87,55 @@ Screenshot berikut diambil dari tampilan aktual aplikasi.
 
 ### Halaman utama
 
-![Landing page Kambing Kamil](goat-farm/screenshots/landing-page.png)
+![Landing page Kambing Kamil](docs/screenshots/landing-page.png)
 
 ### Alur pemesanan dan katalog
 
 **Cara pesan**
 
-![Langkah pemesanan kambing](goat-farm/screenshots/cara-pesan.png)
+![Langkah pemesanan kambing](docs/screenshots/cara-pesan.png)
 
 **Katalog kambing**
 
-![Katalog pilihan kambing](goat-farm/screenshots/katalog-kambing.png)
+![Katalog pilihan kambing](docs/screenshots/katalog-kambing.png)
 
 **Form booking**
 
-![Form pengajuan booking](goat-farm/screenshots/form-booking.png)
+![Form pengajuan booking](docs/screenshots/form-booking.png)
 
 ### Halaman admin dan operasional
 
 **Login admin**
 
-![Halaman login admin](goat-farm/screenshots/login-admin.png)
+![Halaman login admin](docs/screenshots/login-admin.png)
 
 **Dashboard admin**
 
-![Dashboard inventaris dan booking](goat-farm/screenshots/dashboard-admin.png)
+![Dashboard inventaris dan booking](docs/screenshots/dashboard-admin.png)
 
 **Form kambing**
 
-![Form tambah kambing](goat-farm/screenshots/tambah-kambing.png)
+![Form tambah kambing](docs/screenshots/tambah-kambing.png)
 
 **Kasir**
 
-![Halaman transaksi kasir](goat-farm/screenshots/kasir.png)
+![Halaman transaksi kasir](docs/screenshots/kasir.png)
 
 **Stok pakan**
 
-![Manajemen stok pakan](goat-farm/screenshots/stok-pakan.png)
+![Manajemen stok pakan](docs/screenshots/stok-pakan.png)
 
 **Laporan keuangan**
 
-![Laporan keuangan](goat-farm/screenshots/laporan-keuangan.png)
+![Laporan keuangan](docs/screenshots/laporan-keuangan.png)
 
 ## Deployment
 
-Tautan deployment belum tersedia. Tambahkan URL di bagian ini setelah aplikasi dipublikasikan.
+Aplikasi ini di-deploy melalui GitHub Pages menggunakan GitHub Actions. Workflow berada di `.github/workflows/deploy.yml` dan akan mem-build serta mem-publish folder `goat-farm` ke GitHub Pages setiap kali push ke branch `main` (secara manual juga tersedia melalui `workflow_dispatch`).
+
+Aktifkan GitHub Pages pada pengaturan repository dengan memilih source "GitHub Actions" agar deployment dapat berjalan.
+
+Tautan deployment akan tersedia setelah workflow pertama kali berjalan.
 
 ## Catatan pengembangan
 
