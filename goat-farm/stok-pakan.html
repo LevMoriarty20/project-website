@@ -55,6 +55,7 @@
                   <th>Stok</th>
                   <th>Level aman</th>
                   <th>Status</th>
+                  <th class="actions-col">Aksi</th>
                 </tr>
               </thead>
               <tbody id="feedStockTable">
@@ -121,7 +122,18 @@
               </div>
             </div>
 
-            <ul class="activity-list" id="stockActivityList"></ul>
+            <table class="history-table" id="stockActivityList">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Jenis Pakan</th>
+                  <th>Aksi</th>
+                  <th>Jumlah</th>
+                  <th>Stok Akhir</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
           </div>
 
           <div class="panel reveal">
@@ -157,6 +169,56 @@
         <div class="submit-row">
           <button type="submit" class="btn btn-primary">Simpan stok</button>
           <button type="button" class="btn btn-secondary" id="cancelStockModal">Batal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="stock-dialog" id="useStockDialog" aria-labelledby="useStockDialogTitle">
+      <form id="useStockForm" class="goat-form">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Inventory</span>
+            <h2 id="useStockDialogTitle">Kurangi stok bahan</h2>
+          </div>
+          <button class="modal-close stock-modal-close" type="button" id="closeUseStockModal" aria-label="Tutup dialog">×</button>
+        </div>
+        <label>
+          Bahan pakan
+          <select name="item" id="useStockItem" required></select>
+        </label>
+        <label>
+          Jumlah yang digunakan
+          <input type="number" name="quantity" min="0.1" step="0.1" placeholder="Contoh: 5" required />
+          <span id="useStockMaxHint" class="form-hint"></span>
+        </label>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-secondary">Simpan pengurangan</button>
+          <button type="button" class="btn btn-primary" id="cancelUseStockModal">Batal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="stock-dialog" id="editStockDialog" aria-labelledby="editStockDialogTitle">
+      <form id="editStockForm" class="goat-form">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Inventory</span>
+            <h2 id="editStockDialogTitle">Edit bahan pakan</h2>
+          </div>
+          <button class="modal-close stock-modal-close" type="button" id="closeEditStockModal" aria-label="Tutup dialog">×</button>
+        </div>
+        <input type="hidden" name="id" />
+        <label>
+          Nama bahan
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Satuan
+          <input type="text" name="unit" required />
+        </label>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditStockModal">Batal</button>
         </div>
       </form>
     </dialog>
