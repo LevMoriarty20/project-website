@@ -3,7 +3,9 @@ import {
   getBookings,
   getTransactions,
   storageKeys,
-  writeStore
+  writeStore,
+  getGoatImage,
+  getGoatDescription
 } from './store.js';
 import { formatCurrency, showToast } from './ui.js';
 
@@ -73,41 +75,52 @@ const initProductModal = () => {
 };
 
 export const renderPublicCatalog = () => {
-  if (!document.querySelector('.product-card')) return;
-  const goats = getGoats();
-  let availableCount = 0;
-  document.querySelectorAll('.product-card').forEach((card) => {
-    const name = card.querySelector('h3')?.textContent.trim();
-    const goat = goats.find((item) => item.name === name);
-    const button = card.querySelector('.btn-order');
-    if (!button || !name) return;
-    const isAvailable = goat?.status === 'Tersedia';
-    card.hidden = !isAvailable;
-    if (isAvailable) availableCount += 1;
-    let availability = card.querySelector('.stock-indicator');
-    if (!availability) {
-      availability = document.createElement('span');
-      availability.className = 'stock-indicator';
-      card.querySelector('.product-meta')?.append(availability);
-    }
-    const status = goat?.status || 'Tidak terdaftar';
-    availability.textContent = status;
-    availability.className = `stock-indicator ${isAvailable ? 'available' : 'unavailable'}`;
-    button.disabled = !isAvailable;
-    button.textContent = button.disabled ? status : 'Pesan';
-    if (goat) {
-      button.dataset.goat = goat.name;
-      const price = card.querySelector('.product-footer > strong');
-      if (price) price.textContent = formatCurrency(Number(goat.price));
-      const detailButton = card.querySelector('.btn-detail');
-      if (detailButton) {
-        detailButton.dataset.goat = goat.name;
-        detailButton.dataset.price = formatCurrency(Number(goat.price));
-      }
-    }
-  });
+  const grid = document.querySelector('.product-grid');
+  if (!grid) return;
+  const goats = getGoats().filter((goat) => goat.status === 'Tersedia');
   const emptyState = document.getElementById('catalogEmptyState');
-  if (emptyState) emptyState.hidden = availableCount > 0;
+  if (emptyState) emptyState.hidden = goats.length > 0;
+  grid.replaceChildren();
+  goats.forEach((goat) => {
+    const card = document.createElement('article');
+    card.className = 'product-card reveal';
+    const image = document.createElement('img');
+    image.src = getGoatImage(goat);
+    image.alt = goat.name;
+    const body = document.createElement('div');
+    body.className = 'product-body';
+    const meta = document.createElement('div');
+    meta.className = 'product-meta';
+    const tag = document.createElement('span');
+    tag.className = 'tag tag-green';
+    tag.textContent = goat.type;
+    meta.append(tag);
+    const title = document.createElement('h3');
+    title.textContent = goat.name;
+    const desc = document.createElement('p');
+    desc.textContent = getGoatDescription(goat);
+    const footer = document.createElement('div');
+    footer.className = 'product-footer';
+    const price = document.createElement('strong');
+    price.textContent = formatCurrency(Number(goat.price));
+    const actions = document.createElement('div');
+    actions.className = 'product-actions';
+    const detailButton = document.createElement('button');
+    detailButton.className = 'btn-detail';
+    detailButton.dataset.goat = goat.name;
+    detailButton.dataset.price = formatCurrency(Number(goat.price));
+    detailButton.dataset.desc = getGoatDescription(goat);
+    detailButton.textContent = 'Detail';
+    const orderButton = document.createElement('button');
+    orderButton.className = 'btn-order';
+    orderButton.dataset.goat = goat.name;
+    orderButton.textContent = 'Pesan';
+    actions.append(detailButton, orderButton);
+    footer.append(price, actions);
+    body.append(meta, title, desc, footer);
+    card.append(image, body);
+    grid.append(card);
+  });
 };
 
 const initBookingForm = () => {
