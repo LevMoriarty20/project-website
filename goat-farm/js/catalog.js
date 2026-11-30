@@ -19,6 +19,7 @@ const createGoatCard = (goat) => {
   image.src = goatImageFor(goat);
   image.alt = goat.name;
   image.loading = 'lazy';
+  image.classList.toggle('goat-image-full', goat.type === 'Premium' || goat.type === 'Ekonomis');
 
   const meta = document.createElement('div');
   meta.className = 'product-meta';

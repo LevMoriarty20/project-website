@@ -133,6 +133,8 @@ const DEMO_DESCRIPTIONS = {
 // Pilih gambar secara konsisten berdasarkan kode kambing.
 const goatImageFor = (goat) => {
   if (goat.image) return goat.image;
+  if (goat.type === 'Premium') return 'assets/kambing-premium.jpeg';
+  if (goat.type === 'Ekonomis') return 'assets/kambing-ekonomis.jpeg';
   const seed = Array.from(String(goat.code || goat.name)).reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return GOAT_IMAGES[seed % GOAT_IMAGES.length];
 };

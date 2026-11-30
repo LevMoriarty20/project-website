@@ -28,6 +28,7 @@ const renderProducts = () => {
     const image = document.createElement('img');
     image.src = goatImageFor(goat);
     image.alt = goat.name;
+    image.classList.toggle('goat-image-full', goat.type === 'Premium' || goat.type === 'Ekonomis');
     const details = document.createElement('div');
     const title = document.createElement('h3');
     title.textContent = goat.name;

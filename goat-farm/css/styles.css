@@ -1387,6 +1387,13 @@ a:focus-visible {
   box-shadow: var(--shadow);
 }
 
+.product-card img.goat-image-full,
+.cashier-product img.goat-image-full,
+.detail-visual img.goat-image-full {
+  object-fit: contain;
+  background-color: var(--panel-alt);
+}
+
 .detail-copy h1 {
   margin: 14px 0 8px;
   font-size: clamp(2.2rem, 4vw, 3.4rem);
@@ -2924,7 +2931,7 @@ body.public-site {
     width: 100%;
     height: clamp(380px, 48vw, 570px);
     object-fit: cover;
-    object-position: 56% center;
+    object-position: center 70%;
     border-radius: 4px;
     background: var(--panel-alt);
   }
@@ -3262,7 +3269,7 @@ body.public-site {
     }
 
     .public-site .hero-visual > img {
-      height: 330px;
+      height: clamp(380px, 95vw, 480px);
     }
 
     .public-site .section {

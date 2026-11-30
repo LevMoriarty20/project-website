@@ -29,6 +29,7 @@ if (detailTitle) {
     if (image) {
       image.src = goatImageFor(goat);
       image.alt = goat.name;
+      image.classList.toggle('goat-image-full', goat.type === 'Premium' || goat.type === 'Ekonomis');
     }
   }
 }
