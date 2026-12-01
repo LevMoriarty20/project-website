@@ -1,9 +1,11 @@
-name: Deploy ke GitHub Pages
+﻿# See https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#about-the-workflow-file
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
 
 permissions:
   contents: read
@@ -11,20 +13,30 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: 'pages'
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: goat-farm
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/setup-pages@v3
+
+      - name: Build with Hugo (if needed)
+        # If you use a different static site generator, replace this step
+        # with the appropriate build command for your project.
+        run: echo " Static site - no build step required for HTML-only project\
+
+ - name: Upload artifact
+ uses: actions/upload-pages-artifact@v3
+ with:
+ # Upload the goat-farm folder as the site root
+ path: goat-farm
+
+ - name: Deploy to GitHub Pages
+ id: deployment
+ uses: actions/deploy-pages@v3
